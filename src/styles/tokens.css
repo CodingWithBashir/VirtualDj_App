@@ -1,0 +1,35 @@
+/* NEXDJ design tokens (spec §3) */
+:root {
+  --app-bg: #101216; --surface-1: #171B22; --surface-2: #1D232C; --surface-3: #252D38;
+  --surface-hover: #303A47; --border-subtle: #303844; --text-primary: #F2F4F7;
+  --text-secondary: #A5AFBC; --text-muted: #788493; --accent-primary: #8B5CF6;
+  --accent-secondary: #22C7E8; --success: #36B37E; --warning: #E5A93D; --danger: #E45B65;
+  --deck-a: #8B5CF6; --deck-b: #22C7E8; --deck-c: #F59E0B; --deck-d: #36B37E;
+}
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body { margin: 0; background: var(--app-bg); color: var(--text-primary); font-family: Inter, system-ui, sans-serif; font-size: 14px; overflow: hidden; }
+body.reduced-motion * { transition: none !important; animation: none !important; }
+body.high-contrast { --text-secondary: #D5DCE6; --text-muted: #B8C2D0; --border-subtle: #556274; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent-secondary); outline-offset: 2px; }
+.panel { background: var(--surface-1); border: 1px solid var(--border-subtle); border-radius: 8px; }
+.panel-2 { background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 8px; }
+.btn { background: var(--surface-3); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 12px; color: var(--text-primary); }
+.btn:hover { background: var(--surface-hover); }
+.btn-primary { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+.btn-primary:hover { background: #7c4ce0; }
+.btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn-ghost { background: transparent; border: none; }
+.input { background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 10px; width: 100%; }
+.badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-subtle); }
+.badge-implemented { color: var(--success); border-color: var(--success); }
+.badge-planned { color: var(--warning); border-color: var(--warning); }
+.badge-deferred { color: var(--danger); border-color: var(--danger); }
+.badge-progress { color: var(--accent-secondary); border-color: var(--accent-secondary); }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+input[type=range] { accent-color: var(--accent-primary); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
