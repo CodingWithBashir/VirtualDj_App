@@ -19,8 +19,36 @@ npm test         # vitest unit tests
 npm run preview  # serve the production build on 0.0.0.0:4173
 ```
 
-Requires Node 18+. Desktop shell (Tauri), native audio output (ASIO/CoreAudio), MIDI mapping and
-video are **remaining work** — see docs/FEATURE_STATUS.md and docs/decisions/.
+## Linux desktop app (ready to use)
+
+```bash
+npm run app:build        # builds UI, tests the desktop layer, packages both artifacts
+# → release/nexdj_0.1.0_all.deb      Debian/Ubuntu installer (~1.5 MB)
+# → release/nexdj_0.1.0_linux.tar.gz portable build for any distro (~1.5 MB)
+```
+
+Install (Debian/Ubuntu — dependencies are standard on desktop systems):
+
+```bash
+sudo apt install ./nexdj_0.1.0_all.deb   # python3-gi + WebKitGTK pulled in automatically
+nexdj                                    # or launch "NEXDJ" from the application menu
+```
+
+Portable (other distros):
+
+```bash
+tar xzf nexdj_0.1.0_linux.tar.gz && ./nexdj-0.1.0-linux/bin/nexdj
+```
+
+How it works: a small launcher (`desktop/nexdj_launcher.py`) serves the built UI
+on `127.0.0.1` and displays it in the **system WebKitGTK webview** — the same
+engine Tauri Linux apps use, provided by the OS (no bundled browser). Without a
+webview it says so and opens your default browser instead. Rationale:
+[ADR-0006](docs/decisions/ADR-0006-linux-desktop-shell.md). Windows and macOS
+packages are planned after Linux validation.
+
+Requires Node 18+. Native audio output (ASIO/device selection), MIDI mapping and
+video remain **remaining work** — see docs/FEATURE_STATUS.md and docs/decisions/.
 
 ## What works today (Web Audio build)
 
@@ -54,9 +82,12 @@ src/router/      registry.ts (366 routes), index.ts (lazy view map)
 src/components/  Waveform.vue, DeckPanel.vue, TrackTable.vue
 src/views/       19 specific views + GenericModuleView (capability status) + NotFoundView
 src/types/       shared IPC-shaped types mirroring the future Rust core contract
+desktop/         Linux desktop launcher (system WebKitGTK shell) + app icon
+scripts/         build-deb.sh, build-tarball.sh, build-linux.sh (release pipeline)
 docs/            architecture, decisions (ADRs), design, hardware, testing, FEATURE_STATUS
-tests/           vitest unit tests (analysis, registry, settings, formatters)
-src-tauri/       placeholder for the desktop shell (remaining work)
+tests/           vitest unit tests (analysis, registry, engine, settings, format)
+tests-desktop/   stdlib unittest tests for the desktop launcher's server layer
+src-tauri/       placeholder for the future Tauri/native-audio milestone
 ```
 
 ## License

@@ -1,6 +1,6 @@
 # ADR-0002 — Tauri desktop shell is remaining work
 
-Status: accepted · Date: 2026-11-27
+Status: accepted (partially superseded by ADR-0006 — Linux desktop shipping now uses the system-WebKitGTK shell; Tauri remains the native-audio milestone) · Date: 2026-11-27
 
 ## Context
 `rustc`/`cargo` and the Tauri CLI are unavailable in the build environment; installers cannot be

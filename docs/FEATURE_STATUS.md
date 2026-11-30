@@ -63,11 +63,17 @@ Legend: **IMPLEMENTED** (works, real behavior) · **PARTIAL** (core works, gaps 
 | MIDI learn / mapping profiles | DESIGNED | Mapping schema typed (`MidiMapping`), no live binding yet |
 | Controller jog/scratch | DESIGNED | |
 
-## Desktop shell (remaining work)
+## Desktop shell
 
 | Capability | Status | Notes |
 |---|---|---|
-| Tauri 2 shell, window controls, installer | BLOCKED (sandbox) | No Rust toolchain in this environment; `src-tauri/` scaffold + typed IPC contract exist in `src/types` |
+| Linux desktop app (WebKitGTK shell) | IMPLEMENTED | `desktop/nexdj_launcher.py`: localhost UI server + system WebKitGTK window (Tauri's Linux engine) |
+| Debian/Ubuntu installer (.deb) | IMPLEMENTED | `scripts/build-deb.sh` → `release/nexdj_0.1.0_all.deb`; menu entry, hicolor icon, declared system deps |
+| Portable Linux tarball | IMPLEMENTED | `scripts/build-tarball.sh` → unpack, run `./bin/nexdj` |
+| Browser fallback (no webview present) | IMPLEMENTED | Launcher states it and opens the default browser against the same local server — explicit, not silent |
+| Electron shell (bundled Chromium) | DESIGNED | Blocked here by blocked GitHub release assets; on any networked machine: `npm i -D electron electron-builder` per ADR-0006 |
+| Tauri 2 shell (Rust, native audio) | DESIGNED | No Rust toolchain in sandbox; typed IPC contract already in `src/types` |
+| Windows / macOS packages | NOT STARTED | Planned after Linux validation (per product plan) |
 | Native decode pipeline | DESIGNED | symphonia-class Rust decoder behind the same `Track` contract |
 | Offline render / Studio export | DEFERRED | Needs native file I/O + render |
 | Video DJ (decode, textures, outputs) | DEFERRED | Needs ffmpeg/hardware decode |

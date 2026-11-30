@@ -8,6 +8,7 @@ environment.
 | Path | Status | Notes |
 |---|---|---|
 | Browser default output (Web Audio) | TESTED (Chromium-class) | The only output in this build |
+| WebKitGTK system webview (Linux desktop shell) | TESTED* | Same Web Audio stack in the OS webview; *GUI itself not exercised headless — server/fallback layers unit-tested, on-hardware checklist in docs/testing |
 | Output device enumeration | TESTED | Labels may be empty until user permission is granted |
 | Output device selection | UNSUPPORTED (web) | Web Audio exposes no device picker — native shell required |
 | ASIO (Windows) | UNSUPPORTED | Native milestone |
